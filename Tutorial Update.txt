@@ -1,0 +1,63 @@
+Panduan Pengujian Fitur Booking Online
+Panduan ini membantu Anda memverifikasi fitur Booking Jadwal Pasien Mandiri. Update ini mencakup "Halaman Depan (Landing Page)", "Formulir Booking Publik", dan alur "Persetujuan Admin".
+
+1. ⚠️ Penting: Update Script Backend
+Karena kita menambahkan fitur "Link Pendek" (Alias), Anda harus mengupdate 2 script Apps Script.
+
+Bagian A: Update Script Utama (Spreadsheet Klinik)
+Buka Google Apps Script untuk Spreadsheet KLINIK Anda.
+Update file Code.gs dengan menyalin isi dari file lokal 
+GAS_1_Main.js
+.
+Buat/Update file Public.gs dengan menyalin isi dari file lokal 
+GAS_5_Public.js
+.
+Lakukan Deploy -> New Deployment (Versi Baru).
+Akses: Siapa saja (Anyone).
+Bagian B: Update SERVER LISENSI (Spreadsheet Pusat)
+Wajib agar Link Pendek (misal: ?ref=zhuma) bisa berfungsi!
+
+Buka Google Apps Script untuk LISENSI PUSAT (Tempat Anda mencatat lisensi klien).
+Buat file script baru bernama ServerUpdate.gs.
+Salin kode dari file lokal 
+GAS_License_Server_Update.js
+ dan paste ke sana.
+PENTING: Tambahkan 2 Kolom Baru di Sheet 'Licenses' (atau sheet tempat data lisensi):
+Alias (Misal di Kolom G)
+Sheet ID (Misal di Kolom H)
+Sesuaikan indeks kolom di script jika posisi kolomnya beda.
+Lakukan Deploy -> New Deployment (Versi Baru).
+2. Setting Alias (Nama Pendek)
+Buka Aplikasi FISIOTA Anda.
+Masuk ke menu Pengaturan (Settings) -> Tab Data & User.
+Cari bagian "Link Booking Pasien".
+Ketik nama pendek yang diinginkan di kolom "Nama Pendek (Alias)" (contoh: zhuma atau fisiota).
+Klik tombol Simpan Alias.
+Sukses: Jika muncul pesan "Berhasil", coba buka link baru Anda: [URL_APLIKASI]?ref=zhuma.
+Aplikasi harusnya otomatis mengenali klinik Anda!
+3. Tes Booking Pasien (Publik)
+Buka Jendela Penyamaran Baru (Incognito Window) di browser.
+Paste link booking yang tadi (yang pakai ?ref=...).
+Cek Halaman Depan: Harusnya muncul pilihan "Booking Jadwal" vs "Login Staff".
+Klik Booking Jadwal.
+Isi formulir:
+Tanggal: Pilih besok.
+Jam: Pilih slot (misal 09:00).
+Nama: "Pasien Tes".
+No WA: "08123456789".
+Keluhan: "Tes Sakit".
+Klik Kirim Booking.
+Sukses: Muncul pesan berhasil dan kembali ke halaman depan.
+4. Approve Booking (Sisi Admin)
+Kembali ke Jendela Aplikasi Staff (yang sudah Login).
+Buka menu Jadwal.
+Cari tanggal yang di-booking tadi.
+Cek UI: Harusnya ada kotak jadwal warna Oranye bertuliskan "Pending" / "Pasien Tes".
+Klik kotak Oranye tersebut.
+Klik tombol Centang Hijau (✓) untuk Setujui (Approve).
+Hasil: Kotak berubah jadi warna Biru/Hijau (Confirmed) dan status di Spreadsheet berubah jadi 'CONFIRMED'.
+5. Tolak Booking (Opsional)
+Ulangi langkah booking tes.
+Di Aplikasi Staff, klik kotak Oranye.
+Klik tombol Silang Merah (X) untuk Tolak (Reject).
+Hasil: Jadwal dihapus dari kalender.
